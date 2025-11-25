@@ -1,44 +1,263 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Landing Page</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Landing Page & Bảng tin</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
-    header { background: #0d6efd; color: #fff; padding: 40px 20px; text-align: center; }
-    section { padding: 40px 20px; }
-    .btn { display: inline-block; background: #0d6efd; color: #fff; padding: 12px 24px; border-radius: 6px; text-decoration: none; }
-    footer { background: #f1f1f1; text-align: center; padding: 20px; margin-top: 40px; }
+    :root{--primary:#1877f2;--muted:#657786;--bg:#f0f2f5;--card:#fff;--radius:12px}
+    *{box-sizing:border-box}
+    body{font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);margin:0;color:#111}
+    header{background:linear-gradient(90deg,var(--primary),#0b5bd7);color:#fff;padding:28px 20px}
+    .container{max-width:1100px;margin:20px auto;padding:0 16px}
+
+    /* layout */
+    .topbar{display:flex;align-items:center;gap:16px}
+    .brand{font-weight:700;font-size:20px}
+    .search{flex:1}
+    .search input{width:100%;padding:10px 14px;border-radius:999px;border:0;outline:0}
+
+    .layout{display:grid;grid-template-columns:280px 1fr 320px;gap:20px}
+    @media (max-width:1000px){.layout{grid-template-columns:1fr;}.right,col-left{display:none}}
+
+    /* left menu */
+    .card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:0 6px 18px rgba(16,24,40,0.06)}
+    .menu a{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;margin-bottom:6px;color:#111;text-decoration:none}
+    .menu a:hover{background:#f3f4f6}
+
+    /* feed */
+    .composer{display:flex;gap:12px;align-items:flex-start}
+    .composer img.avatar{width:48px;height:48px;border-radius:50%}
+    .composer .box{flex:1}
+    .composer textarea{width:100%;min-height:56px;padding:12px;border-radius:12px;border:1px solid #e6e9ee;resize:none}
+    .composer .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+    .btn{background:var(--primary);color:#fff;padding:8px 14px;border-radius:999px;border:0;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--primary);border:1px solid rgba(24,119,242,0.12)}
+
+    .post{margin-top:16px}
+    .post .head{display:flex;gap:12px;align-items:center}
+    .post .head img{width:48px;height:48px;border-radius:50%}
+    .post .meta{font-size:14px;color:var(--muted)}
+
+    .post .content{margin-top:12px;padding:12px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.4))}
+    .post img.media{width:100%;border-radius:10px;margin-top:10px}
+
+    .post .engage{display:flex;gap:16px;align-items:center;padding:10px 12px;font-size:14px;color:var(--muted)}
+    .engage button{background:transparent;border:0;cursor:pointer;color:var(--muted)}
+    .liked{color:var(--primary);font-weight:600}
+
+    /* right column */
+    .right .suggest{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px}
+    .right h3{margin:0 0 8px}
+
+    footer{margin:40px 0;text-align:center;color:var(--muted)}
+
+    /* small utility */
+    .muted{color:var(--muted)}
   </style>
 </head>
 <body>
   <header>
-    <h1>Chào mừng đến với Landing Page</h1>
-    <p>Giải pháp hiện đại – nhanh chóng – tối ưu</p>
-    <a href="#dangky" class="btn">Đăng ký ngay</a>
+    <div class="container topbar">
+      <div class="brand">MySocial — Bảng tin</div>
+      <div class="search">
+        <input aria-label="Tìm kiếm" placeholder="Tìm bạn bè, bài viết hoặc trang..." />
+      </div>
+      <div class="actions">
+        <button class="btn ghost" onclick="location.reload()">Làm mới</button>
+        <button class="btn">Đăng nhập</button>
+      </div>
+    </div>
   </header>
 
-  <section>
-    <h2>Tính năng nổi bật</h2>
-    <ul>
-      <li>Nhanh chóng triển khai</li>
-      <li>Thiết kế hiện đại</li>
-      <li>Tương thích mọi thiết bị</li>
-    </ul>
-  </section>
+  <main class="container">
+    <div class="layout">
 
-  <section id="dangky">
-    <h2>Đăng ký nhận thông tin</h2>
-    <form>
-      <input type="text" placeholder="Họ và tên" required /><br /><br />
-      <input type="email" placeholder="Email" required /><br /><br />
-      <button class="btn" type="submit">Gửi</button>
-    </form>
-  </section>
+      <!-- left -->
+      <aside class="col-left">
+        <div class="card menu">
+          <a href="#"><span>🏠</span> Trang chủ</a>
+          <a href="#"><span>👥</span> Bạn bè</a>
+          <a href="#"><span>💬</span> Tin nhắn</a>
+          <a href="#"><span>📅</span> Sự kiện</a>
+          <a href="#"><span>⚙️</span> Cài đặt</a>
+        </div>
 
-  <footer>
-    © 2025 Landing Page - All Rights Reserved
-  </footer>
+        <div class="card" style="margin-top:16px">
+          <h4>Trạng thái</h4>
+          <p class="muted">Mạng xã hội demo - nội dung giả lập để bạn thử UI.</p>
+        </div>
+      </aside>
+
+      <!-- center feed -->
+      <section>
+        <!-- composer -->
+        <div class="card">
+          <div class="composer">
+            <img class="avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><rect width='100%' height='100%' fill='%231877f2'/><text x='50%' y='55%' font-size='28' font-family='Arial' fill='white' text-anchor='middle'>D</text></svg>" alt="avatar" />
+            <div class="box">
+              <textarea id="postText" placeholder="Bạn đang nghĩ gì? (nhấn Ctrl+Enter để đăng)"></textarea>
+              <div class="actions">
+                <div>
+                  <button class="btn ghost" id="addImageBtn">Thêm ảnh</button>
+                  <input type="file" id="imageInput" accept="image/*" style="display:none" />
+                </div>
+                <div>
+                  <button class="btn" id="postBtn">Đăng</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- feed list -->
+        <div id="feed"></div>
+
+      </section>
+
+      <!-- right -->
+      <aside class="right">
+        <div class="card">
+          <h3>Gợi ý kết bạn</h3>
+          <div class="suggest"><img style="width:48px;height:48px;border-radius:50%" src="https://via.placeholder.com/48" /><div>
+            <strong>Nguyễn An</strong><div class="muted">5 bạn chung</div>
+          </div></div>
+          <div style="height:8px"></div>
+          <div class="suggest"><img style="width:48px;height:48px;border-radius:50%" src="https://via.placeholder.com/48" /><div>
+            <strong>Trần Bình</strong><div class="muted">2 bạn chung</div>
+          </div></div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3>Sự kiện</h3>
+          <p class="muted">Không có sự kiện mới</p>
+        </div>
+      </aside>
+
+    </div>
+
+    <footer>© 2025 MySocial - Demo UI</footer>
+  </main>
+
+  <script>
+    // Demo feed data
+    const demoPosts = [
+      {
+        id:1,
+        name:'Lê Minh',
+        time:'1 giờ trước',
+        avatar:null,
+        text:'Hôm nay mình đi dạo công viên, thời tiết thật tuyệt! 🌤️',
+        image:'https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1200&q=60',
+        likes:12,
+        comments:3
+      },
+      {
+        id:2,
+        name:'Phạm Hoàng',
+        time:'3 giờ trước',
+        avatar:null,
+        text:'Bắt đầu dự án mới — rất háo hức! 🚀',
+        image:null,
+        likes:34,
+        comments:8
+      }
+    ];
+
+    const feedEl = document.getElementById('feed');
+
+    function renderPost(post){
+      const div = document.createElement('div');
+      div.className='card post';
+      div.innerHTML = `
+        <div class="head">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><rect width='100%' height='100%' fill='%23cccccc'/><text x='50%' y='55%' font-size='24' font-family='Arial' fill='white' text-anchor='middle'>${post.name.charAt(0)}</text></svg>" alt="avatar" />
+          <div>
+            <div><strong>${post.name}</strong></div>
+            <div class="meta">${post.time}</div>
+          </div>
+        </div>
+        <div class="content">
+          <div class="text">${escapeHtml(post.text)}</div>
+          ${post.image ? `<img class="media" src="${post.image}" alt="media" />` : ''}
+        </div>
+        <div class="engage">
+          <button class="likeBtn">👍 <span class="likeCount">${post.likes}</span></button>
+          <button class="commentBtn">💬 ${post.comments}</button>
+          <button class="shareBtn">↗️ Chia sẻ</button>
+        </div>
+      `;
+
+      // events
+      const likeBtn = div.querySelector('.likeBtn');
+      likeBtn.addEventListener('click',()=>{
+        const countEl = likeBtn.querySelector('.likeCount');
+        let n = parseInt(countEl.textContent,10);
+        if(likeBtn.classList.toggle('liked')) n++; else n--;
+        countEl.textContent = n;
+      });
+
+      return div;
+    }
+
+    function escapeHtml(text){
+      if(!text) return '';
+      return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function renderFeed(){
+      feedEl.innerHTML='';
+      // composer pinned at top handled separately; show demo posts
+      const posts = demoPosts.slice().reverse();
+      posts.forEach(p=>{
+        feedEl.appendChild(renderPost(p));
+      });
+    }
+
+    renderFeed();
+
+    // composer interactions
+    const postBtn = document.getElementById('postBtn');
+    const postText = document.getElementById('postText');
+    const addImageBtn = document.getElementById('addImageBtn');
+    const imageInput = document.getElementById('imageInput');
+
+    addImageBtn.addEventListener('click',()=>imageInput.click());
+    imageInput.addEventListener('change',(e)=>{
+      const file = e.target.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev){
+        // temporary add to top
+        const newPost = {
+          id:Date.now(),
+          name:'Bạn',
+          time:'Vừa xong',
+          text:postText.value||'Đã đăng ảnh',
+          image:ev.target.result,
+          likes:0,comments:0
+        };
+        demoPosts.push(newPost);
+        renderFeed();
+        postText.value='';
+        imageInput.value='';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    postBtn.addEventListener('click',()=>{
+      const text = postText.value.trim();
+      if(!text) return alert('Vui lòng nhập nội dung.');
+      const newPost = {id:Date.now(),name:'Bạn',time:'Vừa xong',text, image:null,likes:0,comments:0};
+      demoPosts.push(newPost);
+      renderFeed();
+      postText.value='';
+    });
+
+    // Ctrl+Enter to submit
+    postText.addEventListener('keydown',(e)=>{
+      if(e.key==='Enter' && e.ctrlKey){ postBtn.click(); }
+    });
+  </script>
 </body>
 </html>
